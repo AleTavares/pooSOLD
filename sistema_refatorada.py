@@ -1,7 +1,7 @@
 #sistema refatotado 
 
 # A clase ProcessadorDePedidos faz varias coisas ao memos tempo, viola o principio da responsabilidade unica
-# Processa pedidos trata de pagamento e notifica o cliente
+# Processa pedidos trata de pagamento e notifica o cliente.
 # Vamos refatorar o codigo para que cada classe tenha uma unica responsabilidade
 
 
