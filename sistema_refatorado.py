@@ -1,0 +1,51 @@
+## **Refatoração:**
+from abc import ABC, abstractmethod
+
+
+class PagamentoCartaoCredito:
+    def pagar(self, valor):
+        print(f"Pagando R${valor:.2f} com cartão de crédito...")
+
+
+class PagamentoBoleto:
+    def pagar(self, valor):
+        print(f"Gerando boleto no valor de R${valor:.2f}...")
+
+
+
+class NotificacaoEmail:
+    def notificar(self, destino, mensagem):
+        print(f"Enviando e-mail para {destino}: {mensagem}")
+
+
+class Pedido:
+    def __init__(self, id, valor, cliente_email):
+        self.id = id
+        self.valor = valor
+        self.cliente_email = cliente_email
+        self.status = "pendente"
+
+class ProcessadorDePedidos:
+    def __init__(self, pagamento, notificacao):
+        self.pagamento = pagamento
+        self.notificacao = notificacao
+
+    def processar(self, pedido):
+        print(f"Processando o pedido #{pedido.id} no valor de R${pedido.valor:.2f}...")
+        self.pagamento.pagar(pedido.valor)
+        self.notificacao.notificar(pedido.cliente_email, f"Pedido #{pedido.id} concluído!")
+        pedido.status = "concluido"
+        print("Pedido concluído!\n")
+
+
+
+pedido1 = Pedido(123, 150.75, "cliente@exemplo.com")
+pagamento = PagamentoCartaoCredito()
+notificacao = NotificacaoEmail()
+
+processador = ProcessadorDePedidos(pagamento, notificacao)
+processador.processar(pedido1)
+
+pedido2 = Pedido(456, 300.00, "cliente2@exemplo.com")
+processador2 = ProcessadorDePedidos(PagamentoBoleto(), NotificacaoEmail())
+processador2.processar(pedido2)
